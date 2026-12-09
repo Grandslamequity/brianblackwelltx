@@ -96,6 +96,25 @@ h1 span{color:var(--acc-hi)}
 </div>
 <a class="back" href="index.html">Back to brianblackwelltx.com</a>
 </main>
+
+<script>
+(function(){
+  var HIT='https://abacus.jasoncameron.dev/hit/brianblackwelltx.com/';
+  function bot(){
+    try{
+      if(navigator.webdriver) return true;
+      var ua=navigator.userAgent||'';
+      if(/bot|crawl|spider|slurp|bingpreview|headlesschrome|facebookexternalhit|preview/i.test(ua)) return true;
+    }catch(e){}
+    return false;
+  }
+  function hit(key){
+    try{fetch(HIT+encodeURIComponent(key),{keepalive:true,mode:'no-cors',cache:'no-store'}).catch(function(){});}catch(e){}
+  }
+  window.countSubmit=function(){hit('survey-christmas-submits');};
+  if(!bot()) hit('survey-christmas-opens');
+})();
+</script>
 <script>
 (function(){
   var ENDPOINT='https://api.web3forms.com/submit',ACCESS_KEY='623011bd-0103-48db-9618-21a45be7fd44';
@@ -143,7 +162,7 @@ h1 span{color:var(--acc-hi)}
     btn.disabled=true;btn.textContent='Sending\u2026';
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success!==true)throw new Error(j.message||('HTTP '+r.status));return j;});})
-      .then(done)
+      .then(function(){done();countSubmit();})
       .catch(function(){st.textContent='Sorry, something went wrong sending your answers. Please try again.';st.className='status bad';})
       .then(function(){btn.disabled=false;btn.textContent='Send my answers';});
   });
