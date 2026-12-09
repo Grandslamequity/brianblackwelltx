@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Christmas Spirit Survey</title>
+<meta name="description" content="A little holiday fun, straight from the elves.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://brianblackwelltx.com/christmas-charity.html">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#0b0d12;--card:#151924;--card2:#1b2130;--line:#262d3d;--txt:#eef1f7;--mut:#9aa3b5;--acc:#D5090E;--acc-hi:#FF5257;--green:#1F7A3A;--green-hi:#3DDC78}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 480px at 50% -160px,#1a2a22 0%,var(--bg) 62%) fixed,var(--bg);color:var(--txt);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:36px 18px 48px}
+.card{position:relative;background:linear-gradient(180deg,#1b2130,#131722);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:20px;padding:28px 20px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:4px;height:4px;background:linear-gradient(90deg,#D5090E,#1F7A3A,#D5090E)}
+.gift{width:72px;height:72px;margin:6px auto 14px;display:block;border-radius:16px}
+.eyebrow{text-align:center;color:#d7f5e1;font-size:.92rem;font-weight:600;letter-spacing:.02em}
+h1{text-align:center;font-size:1.7rem;line-height:1.2;letter-spacing:.02em;margin:8px 0 14px;font-weight:800}
+h1 span{color:var(--acc-hi)}
+.subhead{text-align:center;font-size:1.15rem;font-weight:700;margin:0 0 8px}
+.lede{text-align:center;color:#e6e8ee;line-height:1.5;margin:0 0 14px}
+.note{color:var(--mut);font-size:.92rem;line-height:1.5;background:rgba(31,122,58,.12);border:1px solid rgba(61,220,120,.22);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:.98rem;line-height:1.4;font-weight:650;color:var(--txt);margin-bottom:8px}
+.fld label .opt{color:var(--mut);font-weight:500}
+.fld label .req{color:var(--acc-hi)}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0e1119;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:#2E9A4E;box-shadow:0 0 0 3px rgba(31,122,58,.28)}
+.fld.bad input,.fld.bad textarea{border-color:#e05d5d}
+.err{color:#ff8a8a;font-size:.82rem;margin-top:6px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.send{width:100%;margin-top:4px;border:0;border-radius:12px;padding:15px;font:inherit;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#E3161C,#1F7A3A);cursor:pointer}
+.send:hover{filter:brightness(1.06)}
+.send[disabled]{opacity:.7;cursor:wait}
+.status{margin-top:12px;font-size:.92rem;text-align:center;min-height:1.2em}
+.status.bad{color:#ff8a8a}
+.done{text-align:center;padding:18px 6px 8px}
+.done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(135deg,#E3161C,#1F7A3A);color:#fff;font-size:32px;font-weight:900}
+.done p{font-size:1.15rem;font-weight:700;line-height:1.45}
+.back{display:block;text-align:center;margin-top:18px;color:var(--mut);text-decoration:none;font-size:.92rem}
+.back:hover{color:#fff}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="card">
+<img class="gift" src="assets/christmas-charity.png" width="72" height="72" alt="">
+<p class="eyebrow">A little holiday fun, straight from the elves.</p>
+<h1>The Christmas <span>Spirit</span> Survey</h1>
+<p class="subhead">Let's see what makes your Christmas magical.</p>
+<p class="lede">There are no wrong answers. Be as creative as you like!</p>
+<p class="note">Your answers will be shared privately with the person organizing Christmas surprises. Kids, please fill this out with a parent or trusted grown-up. Use only a first name or nickname, never addresses or contact details.</p>
+
+<div id="survey-body">
+<form id="survey-form" novalidate>
+<div class="fld">
+<label for="q-name">What should the elves call you? (First name or nickname) <span class="req">*</span></label>
+<input id="q-name" name="name" autocomplete="given-name" maxlength="80">
+<div class="err" id="q-name-err"></div>
+</div>
+<div class="fld">
+<label for="q-movie">Pick your favorite Christmas movie or holiday show. <span class="opt">(optional)</span></label>
+<input id="q-movie" name="movie" maxlength="200">
+</div>
+<div class="fld">
+<label for="q-snack">What holiday snack or sweet would disappear first at your house? <span class="opt">(optional)</span></label>
+<input id="q-snack" name="snack" maxlength="200">
+</div>
+<div class="fld">
+<label for="q-gift">What is the BEST Christmas gift you have ever received? What made it special? <span class="req">*</span></label>
+<textarea id="q-gift" name="gift" maxlength="2000"></textarea>
+<div class="err" id="q-gift-err"></div>
+</div>
+<div class="fld">
+<label for="q-three">Imagine Santa has room for three surprise gifts in his sleigh. What would you hope they are? <span class="req">*</span></label>
+<textarea id="q-three" name="three" maxlength="2000"></textarea>
+<div class="err" id="q-three-err"></div>
+</div>
+<div class="hp" aria-hidden="true"><label for="survey-honey">Leave this empty</label><input id="survey-honey" name="botcheck" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="send" id="survey-send">Send my answers</button>
+<p class="status" id="survey-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<div class="done" id="survey-done" hidden>
+<div class="ok">&#10003;</div>
+<p>Your Christmas answers have arrived safely. Keep spreading Christmas cheer!</p>
+</div>
+</div>
+<a class="back" href="index.html">Back to brianblackwelltx.com</a>
+</main>
+<script>
+(function(){
+  var ENDPOINT='https://api.web3forms.com/submit',ACCESS_KEY='623011bd-0103-48db-9618-21a45be7fd44';
+  var f=document.getElementById('survey-form'),btn=document.getElementById('survey-send'),st=document.getElementById('survey-status');
+  function clearErr(){
+    ['name','gift','three'].forEach(function(k){
+      document.getElementById('q-'+k+'-err').textContent='';
+      document.getElementById('q-'+k).parentNode.classList.remove('bad');
+    });
+  }
+  function bad(k,msg){
+    document.getElementById('q-'+k+'-err').textContent=msg;
+    document.getElementById('q-'+k).parentNode.classList.add('bad');
+  }
+  function done(){
+    document.getElementById('survey-body').hidden=true;
+    document.getElementById('survey-done').hidden=false;
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();clearErr();st.textContent='';st.className='status';
+    var name=f.name.value.trim(),movie=f.movie.value.trim(),snack=f.snack.value.trim(),gift=f.gift.value.trim(),three=f.three.value.trim();
+    var ok=true,first=null;
+    if(!name){bad('name','Please tell the elves what to call you.');ok=false;first=first||'q-name';}
+    if(!gift){bad('gift','Please share the best Christmas gift you have received.');ok=false;first=first||'q-gift';}
+    if(!three){bad('three','Please share what you would hope for in Santa\u2019s sleigh.');ok=false;first=first||'q-three';}
+    if(!ok){document.getElementById(first).focus();return;}
+    if(f.botcheck.value){done();return;}
+    if(!ACCESS_KEY){
+      st.textContent='Sorry, something went wrong sending your answers. Please try again.';
+      st.className='status bad';
+      return;
+    }
+    var data={
+      access_key:ACCESS_KEY,
+      subject:'Christmas Charity survey',
+      from_name:'brianblackwelltx.com',
+      botcheck:false,
+      'What should the elves call you?':name,
+      'Favorite Christmas movie or holiday show':movie,
+      'Holiday snack or sweet':snack,
+      'Best Christmas gift ever received':gift,
+      'Three surprise gifts for Santa\u2019s sleigh':three
+    };
+    btn.disabled=true;btn.textContent='Sending\u2026';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success!==true)throw new Error(j.message||('HTTP '+r.status));return j;});})
+      .then(done)
+      .catch(function(){st.textContent='Sorry, something went wrong sending your answers. Please try again.';st.className='status bad';})
+      .then(function(){btn.disabled=false;btn.textContent='Send my answers';});
+  });
+})();
+</script>
+</body>
+</html>
