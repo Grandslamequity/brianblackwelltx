@@ -57,7 +57,7 @@ h1 span{color:var(--acc-hi)}
 <div id="survey-body">
 <form id="survey-form" novalidate>
 <div class="fld">
-<label for="q-name">What should the elves call you? (First name or nickname)</label>
+<label for="q-name">What should Brian's elves call you? (First name or nickname)</label>
 <input id="q-name" name="name" autocomplete="given-name" maxlength="80">
 <div class="err" id="q-name-err"></div>
 </div>
@@ -137,7 +137,7 @@ h1 span{color:var(--acc-hi)}
     ev.preventDefault();clearErr();st.textContent='';st.className='status';
     var name=f.name.value.trim(),movie=f.movie.value.trim(),snack=f.snack.value.trim(),gift=f.gift.value.trim(),day=f.day.value.trim(),three=f.three.value.trim();
     var ok=true,first=null;
-    if(!name){bad('name','Please tell the elves what to call you.');ok=false;first=first||'q-name';}
+    if(!name){bad('name','Please tell Brian\'s elves what to call you.');ok=false;first=first||'q-name';}
     if(!gift){bad('gift','Please share the best Christmas gift you have received.');ok=false;first=first||'q-gift';}
     if(!three){bad('three','Please share what you would hope for in Santa\u2019s sleigh.');ok=false;first=first||'q-three';}
     if(!ok){document.getElementById(first).focus();return;}
@@ -152,7 +152,7 @@ h1 span{color:var(--acc-hi)}
       subject:'Christmas Charity survey',
       from_name:'brianblackwelltx.com',
       botcheck:false,
-      'What should the elves call you?':name,
+      'What should Brian\'s elves call you?':name,
       'Favorite Christmas movie or holiday show':movie,
       'Holiday snack or sweet':snack,
       'Best Christmas gift ever received':gift,
