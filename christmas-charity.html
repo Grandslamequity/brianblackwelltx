@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Christmas Spirit Survey</title>
+<title>North Pole Christmas Survey</title>
 <meta name="description" content="A little holiday fun, straight from the elves.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://brianblackwelltx.com/christmas-charity.html">
@@ -54,12 +54,12 @@ h1 span{color:var(--acc-hi)}
 <h1>The Christmas <span>Spirit</span> Survey</h1>
 <p class="subhead">Let's see what makes your Christmas magical.</p>
 <p class="lede">There are no wrong answers. Be as creative as you like!</p>
-<p class="note">Your answers will be shared privately with the person organizing Christmas surprises. Kids, please fill this out with a parent or trusted grown-up. Use only a first name or nickname, never addresses or contact details.</p>
+<p class="note">Your answers will be shared privately with the person organizing Christmas surprises. Use only a first name or nickname, never addresses or contact details.</p>
 
 <div id="survey-body">
 <form id="survey-form" novalidate>
 <div class="fld">
-<label for="q-name">What should the elves call you? (First name or nickname) <span class="req">*</span></label>
+<label for="q-name">What should the elves call you? (First name or nickname)</label>
 <input id="q-name" name="name" autocomplete="given-name" maxlength="80">
 <div class="err" id="q-name-err"></div>
 </div>
@@ -72,12 +72,16 @@ h1 span{color:var(--acc-hi)}
 <input id="q-snack" name="snack" maxlength="200">
 </div>
 <div class="fld">
-<label for="q-gift">What is the BEST Christmas gift you have ever received? What made it special? <span class="req">*</span></label>
+<label for="q-gift">What is the BEST Christmas gift you have ever received? What made it special?</label>
 <textarea id="q-gift" name="gift" maxlength="2000"></textarea>
 <div class="err" id="q-gift-err"></div>
 </div>
 <div class="fld">
-<label for="q-three">Imagine Santa has room for three surprise gifts in his sleigh. What would you hope they are? <span class="req">*</span></label>
+<label for="q-day">If you had a whole day to do anything you love, what would you do? <span class="opt">(optional)</span></label>
+<textarea id="q-day" name="day" maxlength="2000"></textarea>
+</div>
+<div class="fld">
+<label for="q-three">Imagine Santa has room for three surprise gifts in his sleigh. What would you hope they are?</label>
 <textarea id="q-three" name="three" maxlength="2000"></textarea>
 <div class="err" id="q-three-err"></div>
 </div>
@@ -114,7 +118,7 @@ h1 span{color:var(--acc-hi)}
   }
   f.addEventListener('submit',function(ev){
     ev.preventDefault();clearErr();st.textContent='';st.className='status';
-    var name=f.name.value.trim(),movie=f.movie.value.trim(),snack=f.snack.value.trim(),gift=f.gift.value.trim(),three=f.three.value.trim();
+    var name=f.name.value.trim(),movie=f.movie.value.trim(),snack=f.snack.value.trim(),gift=f.gift.value.trim(),day=f.day.value.trim(),three=f.three.value.trim();
     var ok=true,first=null;
     if(!name){bad('name','Please tell the elves what to call you.');ok=false;first=first||'q-name';}
     if(!gift){bad('gift','Please share the best Christmas gift you have received.');ok=false;first=first||'q-gift';}
@@ -135,6 +139,7 @@ h1 span{color:var(--acc-hi)}
       'Favorite Christmas movie or holiday show':movie,
       'Holiday snack or sweet':snack,
       'Best Christmas gift ever received':gift,
+      'If you had a whole day to do anything you love, what would you do?':day,
       'Three surprise gifts for Santa\u2019s sleigh':three
     };
     btn.disabled=true;btn.textContent='Sending\u2026';
