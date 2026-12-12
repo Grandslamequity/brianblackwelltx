@@ -87,10 +87,6 @@ h1 span{color:var(--acc-hi)}
 <div class="err" id="q-gift-err"></div>
 </div>
 <div class="fld">
-<label for="q-day">If you had a whole day to do anything you love, what would you do? <span class="opt">(optional)</span></label>
-<textarea id="q-day" name="day" maxlength="2000"></textarea>
-</div>
-<div class="fld">
 <label for="q-money">What's something money can't buy that you'd love to receive this Christmas?</label>
 <textarea id="q-money" name="money" maxlength="2000"></textarea>
 </div>
@@ -151,7 +147,7 @@ h1 span{color:var(--acc-hi)}
   }
   f.addEventListener('submit',function(ev){
     ev.preventDefault();clearErr();st.textContent='';st.className='status';
-    var name=f.name.value.trim(),movie=f.movie.value.trim(),snack=f.snack.value.trim(),gift=f.gift.value.trim(),day=f.day.value.trim(),money=f.money.value.trim(),three=f.three.value.trim();
+    var name=f.name.value.trim(),movie=f.movie.value.trim(),snack=f.snack.value.trim(),gift=f.gift.value.trim(),money=f.money.value.trim(),three=f.three.value.trim();
     var ok=true,first=null;
     if(!name){bad('name','Please tell Brian\'s elves what to call you.');ok=false;first=first||'q-name';}
     if(!gift){bad('gift','Please share the best Christmas gift you have received.');ok=false;first=first||'q-gift';}
@@ -172,7 +168,6 @@ h1 span{color:var(--acc-hi)}
       'Favorite Christmas movie or holiday show':movie,
       'Holiday snack or sweet':snack,
       'Best Christmas gift ever received':gift,
-      'If you had a whole day to do anything you love, what would you do?':day,
       "What's something money can't buy that you'd love to receive this Christmas?":money,
       'Three surprise gifts for Santa\u2019s sleigh':three
     };
