@@ -94,6 +94,7 @@ h1 span{color:var(--acc-hi)}
 <div class="fld">
 <label for="q-money">What's something money can't buy that you'd love to receive this Christmas?</label>
 <textarea id="q-money" name="money" maxlength="2000"></textarea>
+<div class="err" id="q-money-err"></div>
 </div>
 <div class="fld">
 <label for="q-three">Imagine Santa has room for three surprise gifts in his sleigh. What would you hope they are?</label>
@@ -137,7 +138,7 @@ h1 span{color:var(--acc-hi)}
   var ENDPOINT='https://api.web3forms.com/submit',ACCESS_KEY='623011bd-0103-48db-9618-21a45be7fd44';
   var f=document.getElementById('survey-form'),btn=document.getElementById('survey-send'),st=document.getElementById('survey-status');
   function clearErr(){
-    ['name','email','gift','three'].forEach(function(k){
+    ['name','email','gift','money','three'].forEach(function(k){
       document.getElementById('q-'+k+'-err').textContent='';
       document.getElementById('q-'+k).parentNode.classList.remove('bad');
     });
@@ -158,6 +159,7 @@ h1 span{color:var(--acc-hi)}
     if(!email){bad('email','Please share your email so the elves can follow up.');ok=false;first=first||'q-email';}
     else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){bad('email','Please enter a valid email.');ok=false;first=first||'q-email';}
     if(!gift){bad('gift','Please share the best Christmas gift you have received.');ok=false;first=first||'q-gift';}
+    if(!money){bad('money','Please share something money can\'t buy before sending.');ok=false;first=first||'q-money';}
     if(!three){bad('three','Please share what you would hope for in Santa\u2019s sleigh.');ok=false;first=first||'q-three';}
     if(!ok){document.getElementById(first).focus();return;}
     if(f.botcheck.value){done();return;}
