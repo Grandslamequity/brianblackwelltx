@@ -92,7 +92,7 @@ button.link{width:100%;font:inherit;font-weight:700;cursor:pointer;text-align:le
 .done p{font-size:1.1rem;font-weight:700}
 body.lock{overflow:hidden}
 </style></head><body><div class="wrap">
-<header><img class="av" src="avatar-2026b.jpg" alt="Brian Blackwell"><h1>BRIAN BLACKWELL</h1><p class="bio">WELCOME TO MY LIFE</p>
+<header><img class="av" src="avatar-2026b.jpg" alt="Brian Blackwell"><h1>BRIAN BLACKWELL</h1><p class="bio">HAPPY NEW YEAR</p>
 <p class="tagline"><span class="q">&ldquo;</span>I&rsquo;m BRIAN BLACKWELL and I like making things happen.<span class="q">&rdquo;</span></p>
 <nav class="soc"><a href="https://www.instagram.com/bunit247" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" data-k="tap-instagram"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><defs><radialGradient id="ig-g" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FCEC65"/><stop offset="0.18" stop-color="#FCAF45"/><stop offset="0.45" stop-color="#FD1D1D"/><stop offset="0.7" stop-color="#C13584"/><stop offset="1" stop-color="#405DE6"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#ig-g)"/><rect x="6.4" y="6.4" width="11.2" height="11.2" rx="3.3" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="2.85" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.35" cy="7.65" r="1.05" fill="#fff"/></svg></a>
 <a href="https://www.facebook.com/UPNIN?mibextid=LQQJ4d" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" data-k="tap-facebook"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.42 20.9v-7.16h2.4l.36-2.8h-2.76V9.16c0-.81.22-1.36 1.38-1.36h1.47V5.28c-.25-.03-1.12-.11-2.13-.11-2.11 0-3.55 1.29-3.55 3.66v1.11H8.3v2.8h2.29v7.16h2.83z"/></svg></a>
@@ -263,10 +263,10 @@ body.lock{overflow:hidden}
       puffs.push({x:cx+Math.cos(a)*d,y:cy+Math.sin(a)*d*.85,vx:Math.cos(a)*rnd(1.4,3),vy:Math.sin(a)*rnd(1.1,2.4)-.25,r:rnd(.14,.24)*M,gr:rnd(.0035,.007)*M,a:rnd(.42,.62),born:now+rnd(0,140)});}
     for(var k=0;k<5;k++)puffs.push({x:cx+rnd(-.08,.08)*W,y:cy+rnd(-.06,.06)*H,vx:rnd(-.8,.8),vy:rnd(-.9,.1),r:rnd(.1,.16)*M,gr:rnd(.004,.008)*M,a:rnd(.5,.65),born:now});}
 
-  // "WELCOME TO MY LIFE" title sprite (pre-rendered once; cheap per frame)
+  // "HAPPY NEW YEAR" title sprite (pre-rendered once; cheap per frame)
   var T=null;
   function buildText(){
-    var lines=['WELCOME TO','MY LIFE'],FONT='900 100px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+    var lines=['HAPPY','NEW YEAR'],FONT='900 100px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
     var m=document.createElement('canvas').getContext('2d');m.font=FONT;var mw=0;for(var i=0;i<lines.length;i++)mw=Math.max(mw,m.measureText(lines[i]).width);
     var fs=Math.min(100*(W*.86)/mw,H*.17,170),lh=fs*1.08,pad=fs*.45,font=FONT.replace('100px',fs.toFixed(1)+'px');
     var tw=Math.ceil(mw*fs/100+pad*2),th=Math.ceil(lh*lines.length+pad*2),R=dpr;
